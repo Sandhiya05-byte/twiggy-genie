@@ -138,13 +138,18 @@ Five requests did not produce a cart recommendation and were safely returned as 
 
 See [`.env.example`](.env.example) for local defaults. Never expose the Gemini key or JWT signing secret in `VITE_*` variables.
 
-## Deployment preparation
+## Free-tier deployment
 
-- **Frontend:** import this repository into Vercel; set `VITE_API_URL` to the backend origin and set the matching backend `FRONTEND_ORIGINS`.
-- **Backend + PostgreSQL:** [`render.yaml`](render.yaml) describes a Render web service and PostgreSQL database. Configure `GEMINI_API_KEY` in the host's secret environment, and adjust `MCP_ALLOWED_HOSTS`/`MCP_ALLOWED_ORIGINS` to the actual assigned domains.
-- **Container:** [`Dockerfile`](Dockerfile) builds the API image and includes the official data files.
+[`render.yaml`](render.yaml) defines a Render Free Python API and a free static frontend. The API uses a Neon Free PostgreSQL database so account/cart/order records survive Render service restarts. No Render database is provisioned by this Blueprint.
 
-Deployment must still be initiated by an account owner and verified at the resulting public URLs. This project has not been deployed.
+1. Create a Neon project on the **Free** plan. Neon currently lists this plan as permanent and requiring no credit card; it has a 1 GB storage limit and 100 compute-hours per project. Copy its PostgreSQL connection string privately.
+2. In Render, create a Blueprint from this repository's `main` branch and root `render.yaml`. When prompted, set `DATABASE_URL` to the Neon connection string directly in Render's environment-variable form. Do not put the URI in source code, Vite variables, or chat.
+3. Deploy the Blueprint. It creates the API and static site on Render's free tier. The configured URLs are `https://twiggy-genie-api.onrender.com` and `https://twiggy-genie-web.onrender.com`; if Render assigns a different subdomain, update `FRONTEND_ORIGINS` and `MCP_ALLOWED_ORIGINS` on the API to match it.
+4. Leave `GEMINI_API_KEY` unset to use the local rule-based assistant without external AI charges. Gemini is optional and would have separate usage billing.
+
+**Free-tier limitations:** the Render API spins down after 15 minutes without traffic and can take about a minute to wake. Render free web services have an ephemeral filesystem, so use PostgreSQL (not SQLite) for persistent records. Neon Free suspends idle database compute and has monthly usage caps; if a free quota is exhausted, service may be unavailable until it resets or usage is reduced. Keep both providers on their Free plans and do not add a paid plan or billing method if you need to avoid charges. Provider terms and quotas can change; no free host can guarantee perpetual availability.
+
+The [`Dockerfile`](Dockerfile) remains available for other container hosts. `vercel.json` is an optional frontend configuration; the free Blueprint above hosts both web components on Render.
 
 ## Feature status and limits
 
