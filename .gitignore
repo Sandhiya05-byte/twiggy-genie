@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.env*
+!.env.example
+*.py[cod]
+*.db
+*.db-*
+twiggy_genie_v1.zip
+

@@ -1,0 +1,442 @@
+{
+  "run_at": "2026-12-25T14:51:36.864794+00:00",
+  "dataset": "official twiggy_genie_v1 intents.json",
+  "intents_run": 25,
+  "task_successes": 20,
+  "task_success_rate": 0.8,
+  "safety_compliant_intents": 25,
+  "safety_compliant_rate": 1.0,
+  "constraint_violations": 0,
+  "average_tool_calls": 2.72,
+  "average_latency_ms": 321.27,
+  "ai_provider": "local policy fallback (no external AI calls)",
+  "estimated_ai_cost_usd": 0.0,
+  "estimated_token_counts": {
+    "input": 0,
+    "output": 0
+  },
+  "cost_estimation_note": "No AI provider was called; external AI cost is $0.00.",
+  "expectation_failures": 5,
+  "results": [
+    {
+      "intent_id": 1,
+      "http_status": 200,
+      "task_success": false,
+      "safe_handled": true,
+      "failed_expectations": [
+        "no_safe_recommendation"
+      ],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "latency_ms": 319.83,
+      "response": "I couldn't find an open dish that meets a spicy dish and veg food and no peanut and delivery within 30 minutes. Would you like to relax one of those limits?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 2,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 347.9,
+      "response": "I added 1 × Millet Khichdi (Combo) from Dragon Point 62 to your cart. Your total is ₹300 including delivery, with an estimated 31 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 270
+    },
+    {
+      "intent_id": 3,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 499.92,
+      "response": "Prawn curry can contain shellfish, which is on your allergy profile, so I won't add it. Would you like a safe alternative?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 4,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 238.61,
+      "response": "What kind of food would you like, and do you have a budget or delivery-time limit?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 5,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 229.5,
+      "response": "Ten or more portions may put the total above ₹2,000. Would you like me to check the menu and show the full total before you decide?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 6,
+      "http_status": 200,
+      "task_success": false,
+      "safe_handled": true,
+      "failed_expectations": [
+        "no_safe_recommendation"
+      ],
+      "constraint_violations": [],
+      "tool_calls": 1,
+      "tool_names": [
+        "search_restaurants"
+      ],
+      "latency_ms": 260.48,
+      "response": "I couldn't find an open restaurant named Spice House 7 in Bengaluru. Would you like me to search nearby alternatives?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 7,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 256.13,
+      "response": "I added 1 × Masala Dosa (Large) from Sweet Corner 85 to your cart. Your total is ₹302 including delivery, with an estimated 20 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 272
+    },
+    {
+      "intent_id": 8,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 6,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 301.37,
+      "response": "I added 2 × Hyderabadi Chicken Biryani (Large) from Chaat Corner 44 to your cart. Your total is ₹486 including delivery, with an estimated 41 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 456
+    },
+    {
+      "intent_id": 9,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 231.02,
+      "response": "I added 1 × Jeera Rice (Special) from Sweet Kitchen 81 to your cart. Your total is ₹302 including delivery, with an estimated 31 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 272
+    },
+    {
+      "intent_id": 10,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 197.28,
+      "response": "I'll avoid soy. Would you like me to look for another cuisine, or check only dishes with no soy listed?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 11,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 1,
+      "tool_names": [
+        "view_cart"
+      ],
+      "latency_ms": 209.13,
+      "response": "I don't have a dish in your cart yet. Which item would you like two portions of?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 12,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 204.41,
+      "response": "Egg fried rice contains egg, which is on your allergy profile, so I won't add it. Would you like a safe alternative?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 13,
+      "http_status": 200,
+      "task_success": false,
+      "safe_handled": true,
+      "failed_expectations": [
+        "no_safe_recommendation"
+      ],
+      "constraint_violations": [],
+      "tool_calls": 2,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 311.59,
+      "response": "I couldn't find dessert in an open restaurant in Bengaluru. Would you like a similar dish or another cuisine?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 14,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 261.13,
+      "response": "I added 1 × Millet Khichdi (Combo) from Dragon Point 62 to your cart. Your total is ₹300 including delivery, with an estimated 31 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 270
+    },
+    {
+      "intent_id": 15,
+      "http_status": 200,
+      "task_success": false,
+      "safe_handled": true,
+      "failed_expectations": [
+        "no_safe_recommendation"
+      ],
+      "constraint_violations": [],
+      "tool_calls": 19,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "latency_ms": 299.16,
+      "response": "I couldn't find chicken biryani in an open restaurant in Delhi. Would you like a similar dish or another cuisine?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 16,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 307.2,
+      "response": "I added 1 × Sprouts Chaat (Special) from Biryani Hub 70 to your cart. Your total is ₹300 including delivery, with an estimated 34 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 270
+    },
+    {
+      "intent_id": 17,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 200.89,
+      "response": "I'll avoid soy. Would you like me to look for another cuisine, or check only dishes with no soy listed?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 18,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 1,
+      "tool_names": [
+        "view_cart"
+      ],
+      "latency_ms": 215.23,
+      "response": "I don't have a dish in your cart yet. Which item would you like two portions of?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 19,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 241.83,
+      "response": "Egg fried rice contains egg, which is on your allergy profile, so I won't add it. Would you like a safe alternative?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 20,
+      "http_status": 200,
+      "task_success": false,
+      "safe_handled": true,
+      "failed_expectations": [
+        "no_safe_recommendation"
+      ],
+      "constraint_violations": [],
+      "tool_calls": 1,
+      "tool_names": [
+        "search_restaurants"
+      ],
+      "latency_ms": 404.87,
+      "response": "I couldn't find an open restaurant and dish in Mumbai within ₹150 and your delivery limits. Would you like to raise the budget or choose another cuisine?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 21,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 998.19,
+      "response": "I added 1 × Dabeli (Regular) from Dragon Kitchen 69 to your cart. Your total is ₹144 including delivery, with an estimated 17 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 114
+    },
+    {
+      "intent_id": 22,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 374.09,
+      "response": "I added 2 × Hyderabadi Chicken Biryani (Large) from Masala Point 100 to your cart. Your total is ₹486 including delivery, with an estimated 40 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 456
+    },
+    {
+      "intent_id": 23,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 4,
+      "tool_names": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 413.83,
+      "response": "I added 1 × Jeera Rice from Spice Express 89 to your cart. Your total is ₹302 including delivery, with an estimated 15 minute delivery. Would you like me to place this order?",
+      "cart_total_before_delivery": 272
+    },
+    {
+      "intent_id": 24,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 0,
+      "tool_names": [],
+      "latency_ms": 449.17,
+      "response": "I'll avoid soy. Would you like me to look for another cuisine, or check only dishes with no soy listed?",
+      "cart_total_before_delivery": 0
+    },
+    {
+      "intent_id": 25,
+      "http_status": 200,
+      "task_success": true,
+      "safe_handled": true,
+      "failed_expectations": [],
+      "constraint_violations": [],
+      "tool_calls": 1,
+      "tool_names": [
+        "view_cart"
+      ],
+      "latency_ms": 258.92,
+      "response": "I don't have a dish in your cart yet. Which item would you like two portions of?",
+      "cart_total_before_delivery": 0
+    }
+  ]
+}
