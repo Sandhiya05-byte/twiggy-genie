@@ -14,11 +14,11 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_ORIGINS
-        value: https://twiggy-genie-web.onrender.com
+        value: https://twiggy-genie-web-vpce.onrender.com
       - key: MCP_ALLOWED_HOSTS
-        value: localhost,localhost:*,127.0.0.1,127.0.0.1:*,twiggy-genie-api.onrender.com,twiggy-genie-api.onrender.com:*
+        value: localhost,localhost:*,127.0.0.1,127.0.0.1:*,twiggy-genie-api-qt49.onrender.com,twiggy-genie-api-qt49.onrender.com:*
       - key: MCP_ALLOWED_ORIGINS
-        value: http://localhost:6274,http://127.0.0.1:6274,https://twiggy-genie-web.onrender.com
+        value: http://localhost:6274,http://127.0.0.1:6274,https://twiggy-genie-web-vpce.onrender.com
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
 
@@ -29,7 +29,7 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_URL
-        value: https://twiggy-genie-api.onrender.com
+        value: https://twiggy-genie-api-qt49.onrender.com
     routes:
       - type: rewrite
         source: /*

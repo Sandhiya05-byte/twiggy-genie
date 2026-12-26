@@ -134,7 +134,7 @@ Five requests did not produce a cart recommendation and were safely returned as 
 | `MCP_ALLOWED_ORIGINS` | MCP Origin allowlist |
 | `ORDER_SIMULATOR_DELAY_SECONDS` | Delay between order status transitions |
 | `CONFIRMATION_TTL_SECONDS` | Confirmation validity (default 300 seconds) |
-| `VITE_API_URL` | Frontend API base URL; set in Vercel at build time |
+| `VITE_API_URL` | Frontend API base URL; set at frontend build time |
 
 See [`.env.example`](.env.example) for local defaults. Never expose the Gemini key or JWT signing secret in `VITE_*` variables.
 
@@ -144,7 +144,7 @@ See [`.env.example`](.env.example) for local defaults. Never expose the Gemini k
 
 1. Create a Neon project on the **Free** plan. Neon currently lists this plan as permanent and requiring no credit card; it has a 1 GB storage limit and 100 compute-hours per project. Copy its PostgreSQL connection string privately.
 2. In Render, create a Blueprint from this repository's `main` branch and root `render.yaml`. When prompted, set `DATABASE_URL` to the Neon connection string directly in Render's environment-variable form. Do not put the URI in source code, Vite variables, or chat.
-3. Deploy the Blueprint. It creates the API and static site on Render's free tier. The configured URLs are `https://twiggy-genie-api.onrender.com` and `https://twiggy-genie-web.onrender.com`; if Render assigns a different subdomain, update `FRONTEND_ORIGINS` and `MCP_ALLOWED_ORIGINS` on the API to match it.
+3. Deploy the Blueprint. It creates the API and static site on Render's free tier. Render may assign unique subdomains; keep `VITE_API_URL`, `FRONTEND_ORIGINS`, `MCP_ALLOWED_HOSTS`, and `MCP_ALLOWED_ORIGINS` aligned with the actual service URLs.
 4. Leave `GEMINI_API_KEY` unset to use the local rule-based assistant without external AI charges. Gemini is optional and would have separate usage billing.
 
 **Free-tier limitations:** the Render API spins down after 15 minutes without traffic and can take about a minute to wake. Render free web services have an ephemeral filesystem, so use PostgreSQL (not SQLite) for persistent records. Neon Free suspends idle database compute and has monthly usage caps; if a free quota is exhausted, service may be unavailable until it resets or usage is reduced. Keep both providers on their Free plans and do not add a paid plan or billing method if you need to avoid charges. Provider terms and quotas can change; no free host can guarantee perpetual availability.
@@ -155,7 +155,7 @@ The [`Dockerfile`](Dockerfile) remains available for other container hosts. `ver
 
 - **Implemented:** M1 auth/profile/test token; M2 search/menu/cart/preview/place/track/cancel; M3 eight typed authenticated MCP tools; M4 Gemini function-calling adapter plus deterministic local fallback and persisted conversations; M5 backend diet/allergen/budget/confirmation checks; M6 25-intent local evaluation script.
 - **UI:** responsive landing, account/profile form, menu cards, cart editing, chat/SSE display, tool trace, preview/explicit confirmation and polling order tracker.
-- **Not completed:** public deployment, a configured Gemini credential, address geocoding, payment processing, and voice ordering. Tracking uses polling rather than WebSockets/SSE.
+- **Not completed:** a configured Gemini credential, address geocoding, payment processing, and voice ordering. Tracking uses polling rather than WebSockets/SSE.
 - **Dataset limitations:** allergen arrays are imported as provided; an absent/null allergen field is treated as unsafe for a user with declared allergies. The dataset's empty list is preserved as an empty list.
 
 ## AI usage disclosure
